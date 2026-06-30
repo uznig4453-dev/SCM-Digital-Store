@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Still</string>
+    <string name="nav_home">Главная</string>
+    <string name="nav_search">Поиск</string>
+    <string name="nav_cart">Корзина</string>
+    <string name="nav_profile">Профиль</string>
+</resources>

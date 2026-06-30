@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:startDestination="@id/nav_home">
+
+    <!-- Главная -->
+    <fragment
+        android:id="@+id/nav_home"
+        android:name="com.example.still.fragments.HomeFragment"
+        android:label="Главная" />
+
+    <!-- Поиск -->
+    <fragment
+        android:id="@+id/nav_search"
+        android:name="com.example.still.fragments.SearchFragment"
+        android:label="Поиск" />
+
+    <!-- Корзина -->
+    <fragment
+        android:id="@+id/nav_cart"
+        android:name="com.example.still.fragments.CartFragment"
+        android:label="Корзина">
+        <action
+            android:id="@+id/action_cart_to_login"
+            app:destination="@id/loginFragment" />
+        <action
+            android:id="@+id/action_cart_to_register"
+            app:destination="@id/registerFragment" />
+    </fragment>
+
+    <!-- Профиль -->
+    <fragment
+        android:id="@+id/nav_profile"
+        android:name="com.example.still.fragments.ProfileFragment"
+        android:label="Профиль">
+        <action
+            android:id="@+id/action_profile_to_login"
+            app:destination="@id/loginFragment" />
+        <action
+            android:id="@+id/action_profile_to_register"
+            app:destination="@id/registerFragment" />
+        <action
+            android:id="@+id/action_profile_to_home"
+            app:destination="@id/nav_home"
+            app:popUpTo="@id/nav_home"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <!-- Вход -->
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.example.still.fragments.LoginFragment"
+        android:label="Вход">
+        <action
+            android:id="@+id/action_login_to_register"
+            app:destination="@id/registerFragment" />
+        <action
+            android:id="@+id/action_login_to_cart"
+            app:destination="@id/nav_cart"
+            app:popUpTo="@id/nav_cart"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_login_to_profile"
+            app:destination="@id/nav_profile"
+            app:popUpTo="@id/nav_profile"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_login_to_home"
+            app:destination="@id/nav_home"
+            app:popUpTo="@id/nav_home"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <!-- Регистрация -->
+    <fragment
+        android:id="@+id/registerFragment"
+        android:name="com.example.still.fragments.RegisterFragment"
+        android:label="Регистрация">
+        <action
+            android:id="@+id/action_register_to_login"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+</navigation>

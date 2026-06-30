@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Фильтры"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+    <!-- Диапазон цен -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Цена"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/text_price_min"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="0 ₽"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/text_price_max"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="end"
+            android:text="1 000 000 ₽"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <!-- SeekBar для выбора максимальной цены -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Максимальная цена"
+        android:textSize="12sp"
+        android:textColor="#666666" />
+
+    <SeekBar
+        android:id="@+id/price_seekbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:max="1000"
+        android:progress="1000"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp" />
+
+    <!-- Дополнительные фильтры -->
+    <CheckBox
+        android:id="@+id/check_in_stock"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Только в наличии"
+        android:textSize="14sp" />
+
+    <CheckBox
+        android:id="@+id/check_on_sale"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Со скидкой"
+        android:textSize="14sp" />
+
+    <!-- Сортировка -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Сортировка"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
+    <RadioGroup
+        android:id="@+id/sort_group"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <RadioButton
+            android:id="@+id/radio_popular"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="По популярности"
+            android:checked="true" />
+
+        <RadioButton
+            android:id="@+id/radio_price_asc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="По возрастанию цены" />
+
+        <RadioButton
+            android:id="@+id/radio_price_desc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="По убыванию цены" />
+
+        <RadioButton
+            android:id="@+id/radio_rating"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="По рейтингу" />
+    </RadioGroup>
+
+    <!-- Кнопки -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/button_reset"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginEnd="8dp"
+            android:text="Сбросить" />
+
+        <Button
+            android:id="@+id/button_apply"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:backgroundTint="@color/primary"
+            android:text="Применить" />
+    </LinearLayout>
+
+</LinearLayout>
